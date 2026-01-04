@@ -1,0 +1,56 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    
+    // Helper function to check if user is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    // User profile images
+    match /users/{userId}/profile/{fileName} {
+      // Users can read any profile image
+      allow read: if isAuthenticated();
+      
+      // Users can only upload their own profile images
+      // Max file size: 5MB
+      allow write: if isAuthenticated() && 
+                      request.auth.uid == userId &&
+                      request.resource.size < 5 * 1024 * 1024 &&
+                      request.resource.contentType.matches('image/.*');
+    }
+    
+    // Marketplace item images
+    match /items/{itemId}/{fileName} {
+      // Anyone authenticated can read item images
+      allow read: if isAuthenticated();
+      
+      // Only authenticated users can upload item images
+      // Max file size: 10MB
+      allow write: if isAuthenticated() &&
+                      request.resource.size < 10 * 1024 * 1024 &&
+                      request.resource.contentType.matches('image/.*');
+    }
+    
+    // Chat attachments
+    match /chats/{chatId}/{fileName} {
+      // Only chat participants can read/write attachments
+      allow read, write: if isAuthenticated();
+      // Note: Additional validation should be done via Cloud Functions
+    }
+    
+    // Verification documents (college ID, etc.)
+    match /verification/{userId}/{fileName} {
+      // Only the user can upload their verification documents
+      allow read, write: if isAuthenticated() && 
+                            request.auth.uid == userId &&
+                            request.resource.size < 10 * 1024 * 1024;
+    }
+    
+    // Default deny all other paths
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

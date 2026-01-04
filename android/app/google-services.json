@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "535683350376",
+    "project_id": "sejulink",
+    "storage_bucket": "sejulink.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:535683350376:android:2ca9c6a33eb2ccfb33e0dd",
+        "android_client_info": {
+          "package_name": "com.triveni.sejulink"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "535683350376-6d0ap1oklea36foqtusolhh6mller164.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.triveni.sejulink",
+            "certificate_hash": "f035e1e61ccaf5b0f32961bd73a211d3e92e09cc"
+          }
+        },
+        {
+          "client_id": "535683350376-4egh7vla1vf43qn2jisf1h0eiheshjl7.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAWGzKJpX4Uj5rmXAOovdp6EVBUU2PiyO8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "535683350376-4egh7vla1vf43qn2jisf1h0eiheshjl7.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
