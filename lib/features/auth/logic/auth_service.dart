@@ -28,10 +28,8 @@ class AuthService {
       if (kIsWeb) {
         // Web: Use GoogleAuthProvider with signInWithProvider
         final GoogleAuthProvider googleProvider = GoogleAuthProvider();
-        googleProvider.setCustomParameters({
-          'prompt': 'select_account',
-        });
-        
+        googleProvider.setCustomParameters({'prompt': 'select_account'});
+
         userCredential = await _firebaseAuth.signInWithProvider(googleProvider);
       } else {
         // Mobile: Use google_sign_in package
@@ -64,7 +62,7 @@ class AuthService {
       if (e.code == 'admin-restricted-operation') {
         throw Exception(
           'Google Sign-In is not enabled. Enable it in Firebase Console:\n'
-          'Authentication → Sign-in method → Google → Enable'
+          'Authentication → Sign-in method → Google → Enable',
         );
       }
       throw Exception('Sign-In failed: ${e.message}');
